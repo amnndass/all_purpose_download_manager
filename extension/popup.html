@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>North Star Download Manager</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">⭐</div>
+                <h1 class="title">North Star</h1>
+            </div>
+            <div class="theme-toggle">
+                <button id="themeToggle" class="theme-btn" title="Toggle theme">🌙</button>
+            </div>
+        </header>
+
+        <div id="noVideoDetected" class="no-video">
+            <div class="no-video-icon">📹</div>
+            <p>No downloadable video detected</p>
+            <small>Navigate to YouTube or Instagram to detect videos</small>
+        </div>
+
+        <div id="videoDetected" class="video-card" style="display: none;">
+            <div class="video-info">
+                <img id="videoThumbnail" class="thumbnail" src="" alt="Video thumbnail">
+                <div class="video-details">
+                    <h3 id="videoTitle" class="video-title"></h3>
+                    <p id="videoSite" class="video-site"></p>
+                </div>
+            </div>
+            
+            <div class="download-options">
+                <div class="option-group">
+                    <label for="downloadType">Type:</label>
+                    <select id="downloadType" class="select-input">
+                        <option value="video">Video</option>
+                        <option value="audio">Audio Only</option>
+                    </select>
+                </div>
+                
+                <div class="option-group">
+                    <label for="quality">Quality:</label>
+                    <select id="quality" class="select-input">
+                        <option value="best">Best Quality</option>
+                        <option value="worst">Lowest Quality</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button id="downloadBtn" class="download-btn">
+                    <span class="btn-icon">⬇️</span>
+                    Download
+                </button>
+                <button id="openAppBtn" class="open-app-btn">
+                    <span class="btn-icon">🖥️</span>
+                    Open App
+                </button>
+            </div>
+        </div>
+
+        <div id="downloadStatus" class="status-message" style="display: none;">
+            <div class="status-icon">⏳</div>
+            <p id="statusText">Starting download...</p>
+        </div>
+
+        <footer class="footer">
+            <div class="stats">
+                <span id="activeDownloads">0 active</span>
+                <span class="separator">•</span>
+                <span id="totalDownloads">0 total</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

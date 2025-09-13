@@ -1,0 +1,26 @@
+[package]
+name = "all-purpose-download-manager"
+version = "1.0.0"
+description = "All Purpose Download Manager - Desktop App"
+authors = ["APDM Team"]
+license = "MIT"
+repository = ""
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[build-dependencies]
+tauri-build = { version = "1.0", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+tauri = { version = "1.0", features = [ "fs-exists", "http-all", "fs-read-file", "fs-write-file", "fs-rename-file", "fs-read-dir", "fs-create-dir", "dialog-save", "fs-copy-file", "shell-open", "path-all", "dialog-open", "fs-remove-file", "fs-remove-dir"] }
+
+[features]
+# by default Tauri runs in production mode
+# when `tauri dev` runs it is executed with `cargo run --no-default-features` if `devPath` is an URL
+default = ["custom-protocol"]
+# this feature is used for production builds or when `devPath` points to the filesystem
+# DO NOT REMOVE!!
+custom-protocol = ["tauri/custom-protocol"]
